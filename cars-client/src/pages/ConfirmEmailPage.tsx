@@ -26,18 +26,22 @@ export default function ConfirmEmailPage() {
 
   if (!userId || !token) {
     return (
-      <section className="card stack auth-card">
-        <h1>Nieprawidłowy link</h1>
-        <Link to="/login">Przejdź do logowania</Link>
+      <section className="card shadow-sm mx-auto auth-card">
+        <div className="card-body p-4">
+          <h1 className="h3 mb-3">Nieprawidłowy link</h1>
+          <Link className="btn btn-primary" to="/login">Przejdź do logowania</Link>
+        </div>
       </section>
     )
   }
 
   return (
-    <section className="card stack auth-card">
-      <h1>Potwierdzenie konta</h1>
-      <p>{message}</p>
-      <Link to="/login">Przejdź do logowania</Link>
+    <section className="card shadow-sm mx-auto auth-card">
+      <div className="card-body p-4">
+        <h1 className="h3 mb-3">Potwierdzenie konta</h1>
+        <p>{message}</p>
+        <Link className="btn btn-primary" to="/login">Przejdź do logowania</Link>
+      </div>
     </section>
   )
 }

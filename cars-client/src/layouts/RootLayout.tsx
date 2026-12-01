@@ -4,10 +4,12 @@ import Navigation from '../components/Navigation'
 export default function RootLayout() {
   return (
     <>
-      <header className="site-header">
+      <header>
         <Navigation />
       </header>
-      <main className="container"><Outlet /></main>
+      <main className="container py-4">
+        <Outlet />
+      </main>
     </>
   )
 }

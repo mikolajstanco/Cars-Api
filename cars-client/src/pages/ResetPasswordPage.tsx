@@ -34,31 +34,35 @@ export default function ResetPasswordPage() {
 
   if (!email || !token) {
     return (
-      <section className="card stack auth-card">
-        <h1>Nieprawidłowy link</h1>
-        <Link to="/login">Wróć do logowania</Link>
+      <section className="card shadow-sm mx-auto auth-card">
+        <div className="card-body p-4">
+          <h1 className="h3 mb-3">Nieprawidłowy link</h1>
+          <Link className="btn btn-primary" to="/login">Wróć do logowania</Link>
+        </div>
       </section>
     )
   }
 
   return (
-    <section className="card stack auth-card">
-      <h1>Ustaw nowe hasło</h1>
-      {message && (
-        <p className="notice">
-          {message} <Link to="/login">Zaloguj się</Link>
-        </p>
-      )}
-      {error && <p className="form-error" role="alert">{error}</p>}
-      <form className="form" onSubmit={handleSubmit}>
-        <div className="field">
-          <label>
-            Nowe hasło
-            <input type="password" autoComplete="new-password" minLength={8} value={newPassword} onChange={handlePasswordChange} required />
-          </label>
-        </div>
-        <button type="submit" disabled={isSubmitting}>{isSubmitting ? 'Zapisywanie...' : 'Zmień hasło'}</button>
-      </form>
+    <section className="card shadow-sm mx-auto auth-card">
+      <div className="card-body p-4">
+        <h1 className="h3 mb-3">Ustaw nowe hasło</h1>
+        {message && (
+          <p className="alert alert-success">
+            {message} <Link to="/login">Zaloguj się</Link>
+          </p>
+        )}
+        {error && <p className="alert alert-danger" role="alert">{error}</p>}
+        <form onSubmit={handleSubmit}>
+          <div className="mb-3">
+            <label className="form-label" htmlFor="newPassword">Nowe hasło</label>
+            <input id="newPassword" className="form-control" type="password" autoComplete="new-password" minLength={8} value={newPassword} onChange={handlePasswordChange} required />
+          </div>
+          <button className="btn btn-primary w-100" type="submit" disabled={isSubmitting}>
+            {isSubmitting ? 'Zapisywanie...' : 'Zmień hasło'}
+          </button>
+        </form>
+      </div>
     </section>
   )
 }

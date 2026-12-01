@@ -36,26 +36,26 @@ export default function LoginPage() {
   }
 
   return (
-    <section className="card stack auth-card">
-      <h1>Logowanie</h1>
-      {error && <p className="form-error" role="alert">{error}</p>}
-      <form className="form" onSubmit={handleSubmit}>
-        <div className="field">
-          <label>
-            E-mail
-            <input type="email" autoComplete="email" value={email} onChange={handleEmailChange} required />
-          </label>
-        </div>
-        <div className="field">
-          <label>
-            Hasło
-            <input type="password" autoComplete="current-password" value={password} onChange={handlePasswordChange} required />
-          </label>
-        </div>
-        <button type="submit" disabled={isSubmitting}>{isSubmitting ? 'Logowanie...' : 'Zaloguj'}</button>
-      </form>
-      <p><Link to="/forgot-password">Nie pamiętasz hasła?</Link></p>
-      <p>Nie masz konta? <Link to="/register">Zarejestruj się</Link></p>
+    <section className="card shadow-sm mx-auto auth-card">
+      <div className="card-body p-4">
+        <h1 className="h3 mb-3">Logowanie</h1>
+        {error && <p className="alert alert-danger" role="alert">{error}</p>}
+        <form onSubmit={handleSubmit}>
+          <div className="mb-3">
+            <label className="form-label" htmlFor="email">E-mail</label>
+            <input id="email" className="form-control" type="email" autoComplete="email" value={email} onChange={handleEmailChange} required />
+          </div>
+          <div className="mb-3">
+            <label className="form-label" htmlFor="password">Hasło</label>
+            <input id="password" className="form-control" type="password" autoComplete="current-password" value={password} onChange={handlePasswordChange} required />
+          </div>
+          <button className="btn btn-primary w-100" type="submit" disabled={isSubmitting}>
+            {isSubmitting ? 'Logowanie...' : 'Zaloguj'}
+          </button>
+        </form>
+        <p className="mt-3 mb-1"><Link to="/forgot-password">Nie pamiętasz hasła?</Link></p>
+        <p className="mb-0">Nie masz konta? <Link to="/register">Zarejestruj się</Link></p>
+      </div>
     </section>
   )
 }

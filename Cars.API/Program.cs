@@ -108,6 +108,7 @@ try
     var context = services.GetRequiredService<DataContext>();
     await context.Database.MigrateAsync();
     await Seed.SeedData(context);
+    await FeatureSeed.SeedAsync(context);
 
     var userManager = services.GetRequiredService<
         UserManager<AppUser>>();
@@ -125,8 +126,10 @@ catch (Exception ex)
     logger.LogError(ex, "An error occurred during migration.");
 }
 
-app.UseCors("CorsPolicy");
 app.UseHttpsRedirection();
+app.UseStaticFiles();
+app.UseRouting();
+app.UseCors("CorsPolicy");
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();

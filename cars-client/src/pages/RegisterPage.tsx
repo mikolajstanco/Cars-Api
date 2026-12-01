@@ -48,47 +48,45 @@ export default function RegisterPage() {
 
   if (message) {
     return (
-      <section className="card stack auth-card">
-        <h1>Rejestracja</h1>
-        <p className="notice">{message}</p>
-        <Link to="/login">Przejdź do logowania</Link>
+      <section className="card shadow-sm mx-auto auth-card">
+        <div className="card-body p-4">
+          <h1 className="h3 mb-3">Rejestracja</h1>
+          <p className="alert alert-success">{message}</p>
+          <Link className="btn btn-primary" to="/login">Przejdź do logowania</Link>
+        </div>
       </section>
     )
   }
 
   return (
-    <section className="card stack auth-card">
-      <h1>Rejestracja</h1>
-      {error && <p className="form-error" role="alert">{error}</p>}
-      <form className="form" onSubmit={handleSubmit}>
-        <div className="field">
-          <label>
-            Nazwa użytkownika
-            <input name="userName" autoComplete="username" value={form.userName} onChange={handleChange} required />
-          </label>
-        </div>
-        <div className="field">
-          <label>
-            E-mail
-            <input name="email" type="email" autoComplete="email" value={form.email} onChange={handleChange} required />
-          </label>
-        </div>
-        <div className="field">
-          <label>
-            Hasło
-            <input name="password" type="password" autoComplete="new-password" minLength={8} value={form.password} onChange={handleChange} required />
-          </label>
-        </div>
-        <div className="field">
-          <label>
-            Powtórz hasło
-            <input name="confirmPassword" type="password" autoComplete="new-password" minLength={8} value={form.confirmPassword} onChange={handleChange} required />
-          </label>
-        </div>
-        <p className="hint">Hasło musi mieć co najmniej 8 znaków, w tym wielką i małą literę oraz cyfrę.</p>
-        <button type="submit" disabled={isSubmitting}>{isSubmitting ? 'Rejestrowanie...' : 'Zarejestruj'}</button>
-      </form>
-      <p>Masz już konto? <Link to="/login">Zaloguj się</Link></p>
+    <section className="card shadow-sm mx-auto auth-card">
+      <div className="card-body p-4">
+        <h1 className="h3 mb-3">Rejestracja</h1>
+        {error && <p className="alert alert-danger" role="alert">{error}</p>}
+        <form onSubmit={handleSubmit}>
+          <div className="mb-3">
+            <label className="form-label" htmlFor="userName">Nazwa użytkownika</label>
+            <input id="userName" className="form-control" name="userName" autoComplete="username" value={form.userName} onChange={handleChange} required />
+          </div>
+          <div className="mb-3">
+            <label className="form-label" htmlFor="email">E-mail</label>
+            <input id="email" className="form-control" name="email" type="email" autoComplete="email" value={form.email} onChange={handleChange} required />
+          </div>
+          <div className="mb-3">
+            <label className="form-label" htmlFor="password">Hasło</label>
+            <input id="password" className="form-control" name="password" type="password" autoComplete="new-password" minLength={8} value={form.password} onChange={handleChange} required />
+          </div>
+          <div className="mb-3">
+            <label className="form-label" htmlFor="confirmPassword">Powtórz hasło</label>
+            <input id="confirmPassword" className="form-control" name="confirmPassword" type="password" autoComplete="new-password" minLength={8} value={form.confirmPassword} onChange={handleChange} required />
+            <div className="form-text">Hasło musi mieć co najmniej 8 znaków, w tym wielką i małą literę oraz cyfrę.</div>
+          </div>
+          <button className="btn btn-primary w-100" type="submit" disabled={isSubmitting}>
+            {isSubmitting ? 'Rejestrowanie...' : 'Zarejestruj'}
+          </button>
+        </form>
+        <p className="mt-3 mb-0">Masz już konto? <Link to="/login">Zaloguj się</Link></p>
+      </div>
     </section>
   )
 }
