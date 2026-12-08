@@ -38,7 +38,7 @@ export default function CarDetailsPage() {
       })
 
       queryClient.invalidateQueries({
-        queryKey: queryKeys.cars,
+        queryKey: ['cars'],
       })
     },
   })
